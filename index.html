@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="ja">
+<!-- build.py が content.py から index.html を作るときの外枠。本文は build.py が埋める。 -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desktop Forge — Press Kit</title>
-<meta name="description" content="Press kit for Desktop Forge, an idle crafting and management sim that lives in the corner of your desktop — forge swords, arm adventurers, and change the world outside your walls.">
+<meta name="description" content="Press kit for Desktop Forge, a free-to-play idle forge sim that lives in the corner of your desktop. Out on Steam December 7, 2026.">
 <link rel="icon" href="assets/images/desktop_forge_icon.png">
 <style>
   :root {
@@ -28,13 +29,16 @@
     font-size: 16px;
   }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  /* 中国語は日本語のフォントで出すと字形が日本式になるので、簡体字のフォントを先に置く。 */
+  body.lang-zh { font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
   a { color: var(--accent); }
   a:hover { color: #f5a862; }
 
   /* ---- 言語切り替え ----
-     JS が動かない場合は両方表示される（body に class が付かないため）。 */
-  body.lang-ja .l-en { display: none; }
-  body.lang-en .l-ja { display: none; }
+     JS が動かない場合は全言語が表示される（body に class が付かないため）。 */
+  body.lang-ja .l-en, body.lang-ja .l-zh,
+  body.lang-en .l-ja, body.lang-en .l-zh,
+  body.lang-zh .l-ja, body.lang-zh .l-en { display: none; }
 
   /* ---- header ---- */
   header {
@@ -95,7 +99,7 @@
 
   /* ---- トレーラー ----
      display は必ずクラス側に置く。インライン style だと言語切り替えの
-     display:none に勝ってしまい、日英2本が同時に出る。 */
+     display:none に勝ってしまい、3言語が同時に出る。 */
   .trailer-player {
     width: 100%; display: block; background: #000; aspect-ratio: 16 / 9;
     border: 1px solid var(--line); border-radius: var(--radius);
@@ -110,9 +114,13 @@
     background: var(--bg-alt);
   }
   figcaption { font-size: .82rem; color: var(--fg-dim); margin-top: 6px; }
-  /* 横長の素材（世界図のループ）。1列に収めると高さ 110px の帯になり、
-     靄・隊商・国境が読めない。行いっぱいに広げて他のセルと同じ高さに揃える。 */
+  /* 横長の素材（世界図のループ）。1列に収めると細い帯になり、町や巣が読めない。
+     行いっぱいに広げる。 */
   figure.wide { grid-column: 1 / -1; }
+  /* ループは Steam の説明文と同じ横 1170 前後の動画で、3列だと字が読めない。2列にし、
+     縦横比の違う動画（2人並べた 1170×760 と 1182×660）を同じ高さに揃える。 */
+  #gifs { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+  #gifs figure:not(.wide) video { aspect-ratio: 1170 / 760; object-fit: contain; }
   figure.wide video { max-height: 420px; object-fit: contain; }
 
   /* ---- misc ---- */
@@ -130,102 +138,68 @@
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap">
-    <img class="logo" src="assets/branding/logo_1280x720.png" alt="Desktop Forge">
+    <img class="logo l-ja" src="assets/branding/logo_1280x720_ja.png" alt="Desktop Forge"><img class="logo l-en" src="assets/branding/logo_1280x720.png" alt="Desktop Forge"><img class="logo l-zh" src="assets/branding/logo_1280x720.png" alt="Desktop Forge">
     <h1 class="visually-hidden">Desktop Forge</h1>
-    <p class="tagline l-ja">デスクトップの片隅に置く、小さな鍛冶工房。個性のある職人たちが勝手に素材を集め、剣を打つ。打ち上がった剣は、訪れた冒険者へ渡す。その一振りが、彼らの生死を分け、やがて工房の外の世界まで変えていく。</p>
-    <p class="tagline l-en">A tiny forge that lives in the corner of your desktop. Quirky smiths gather materials and hammer out blades on their own. Every sword you hand to a passing adventurer decides how their journey ends — and, in time, reshapes the world outside your walls.</p>
-
-    <div class="switch">
-      <button type="button" id="btn-ja" aria-pressed="false">日本語</button>
-      <button type="button" id="btn-en" aria-pressed="false">English</button>
-    </div>
-
-    <nav class="anchors">
-      <span class="l-ja">
-        <a href="#trailer">トレーラー</a><a href="#about">概要</a><a href="#media">素材</a><a href="#downloads">ダウンロード</a><a href="#contact">連絡先</a>
-      </span>
-      <span class="l-en">
-        <a href="#trailer">Trailer</a><a href="#about">About</a><a href="#media">Media</a><a href="#downloads">Downloads</a><a href="#contact">Contact</a>
-      </span>
-    </nav>
+    <p class="tagline l-ja">デスクトップの片隅に置く、小さな鍛冶工房。個性のある職人たちが勝手に素材を集め、剣を打つ。その一振りを冒険者へ託せば、剣の出来が彼らの生死を分ける。最強の剣を目指し、品評会で国一番を狙え。</p><p class="tagline l-en">A tiny forge in the corner of your desktop. Quirky artisans gather materials and hammer out blades on their own. Hand one to an adventurer, and your blade decides whether they make it back. Chase the ultimate sword, and win the exhibitions to become the finest smith in the land.</p><p class="tagline l-zh">一间常驻在桌面角落的小小锻造工坊。个性鲜明的工匠们会自行收集素材、铸造宝剑。把剑托付给冒险者——你铸的这一把，决定他们能否生还。以最强之剑为目标，在品评会上争夺全国第一！</p>
+    <div class="switch"><button type="button" id="btn-ja" aria-pressed="false">日本語</button><button type="button" id="btn-en" aria-pressed="false">English</button><button type="button" id="btn-zh" aria-pressed="false">中文</button></div>
+    <nav class="anchors"><span class="l-ja"><a href="#trailer">トレーラー</a><a href="#about">概要</a><a href="#media">素材</a><a href="#downloads">ダウンロード</a><a href="#contact">連絡先</a></span><span class="l-en"><a href="#trailer">Trailer</a><a href="#about">About</a><a href="#media">Media</a><a href="#downloads">Downloads</a><a href="#contact">Contact</a></span><span class="l-zh"><a href="#trailer">预告片</a><a href="#about">概要</a><a href="#media">素材</a><a href="#downloads">下载</a><a href="#contact">联系方式</a></span></nav>
   </div>
 </header>
 
-<!-- ============ トレーラー ============ -->
 <section id="trailer">
   <div class="wrap">
-    <h2 class="l-ja">トレーラー</h2>
-    <h2 class="l-en">Trailer</h2>
-
-    <!-- YouTube 埋め込み（日英2本）。display はクラス側に置くこと。インライン style だと
-         言語切り替えの display:none に勝ち、日英2本が同時に出る。
-         mp4 の直接ダウンロードは編集部が使うので下に残してある。
-         字幕だけが日英で異なる。映像内のゲーム UI は両方とも英語。 -->
+    <h2 class="l-ja">トレーラー</h2><h2 class="l-en">Trailer</h2><h2 class="l-zh">预告片</h2>
     <div style="margin-top:18px;">
-      <iframe class="l-ja trailer-player" src="https://www.youtube-nocookie.com/embed/k6giLq7QAT8"
-              title="Desktop Forge トレーラー（日本語字幕）" loading="lazy" frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen></iframe>
-      <iframe class="l-en trailer-player" src="https://www.youtube-nocookie.com/embed/clRU4E9Q09Y"
-              title="Desktop Forge — Announcement Trailer" loading="lazy" frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen></iframe>
+      <video class="l-ja trailer-player" controls preload="none" playsinline poster="assets/video/trailer_poster.webp" src="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_Trailer_ja.mp4"></video>
+      <video class="l-en trailer-player" controls preload="none" playsinline poster="assets/video/trailer_poster.webp" src="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_Trailer.mp4"></video>
+      <video class="l-zh trailer-player" controls preload="none" playsinline poster="assets/video/trailer_poster.webp" src="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_Trailer_zh.mp4"></video>
     </div>
-
-    <p class="lead l-ja" style="margin-top:12px;">日本語字幕版です。字幕以外は英語版と同じ映像で、ゲーム内の UI は英語表示のままです。英語字幕版は上の English で切り替わります。</p>
-    <p class="lead l-en" style="margin-top:12px;">English-subtitled cut. A Japanese-subtitled version is available from the 日本語 switch above.</p>
-
+    <p class="lead" style="margin-top:12px;"><span class="l-ja">日本語版・英語版・中国語版の3本があり、字幕とゲーム内の表示がそれぞれの言語です。上の言語切り替えで入れ替わります。</span><span class="l-en">Available in English, Japanese and Chinese — subtitles and in-game UI match each language. Use the language switch above.</span><span class="l-zh">提供中文、英文与日文三个版本，字幕与游戏内界面均为对应语言。可通过上方的语言切换更换。</span></p>
     <div class="buttons">
-      <a class="btn" href="https://store.steampowered.com/app/5016990/"><span class="l-ja">Steam ストアページ</span><span class="l-en">Steam page</span></a>
-      <a class="btn ghost l-ja" href="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_Trailer_ja.mp4" download>トレーラー mp4 をダウンロード・日本語字幕（92MB）</a>
-      <a class="btn ghost l-ja" href="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_Trailer.mp4" download>英語字幕版（91MB）</a>
-      <a class="btn ghost l-en" href="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_Trailer.mp4" download>Download trailer mp4 (91 MB)</a>
-      <a class="btn ghost l-en" href="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_Trailer_ja.mp4" download>Japanese-subtitled cut (92 MB)</a>
+      <a class="btn" href="https://store.steampowered.com/app/5016990/"><span class="l-ja">Steam ストアページ</span><span class="l-en">Steam page</span><span class="l-zh">Steam 商店页面</span></a>
+      <a class="btn ghost" href="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_Trailer_ja.mp4" download><span class="l-ja">トレーラー mp4 — 日本語（53MB）</span><span class="l-en">Trailer mp4 — 日本語（53MB）</span><span class="l-zh">预告片 mp4 — 日本語（53MB）</span></a>
+      <a class="btn ghost" href="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_Trailer.mp4" download><span class="l-ja">トレーラー mp4 — English（51MB）</span><span class="l-en">Trailer mp4 — English（51MB）</span><span class="l-zh">预告片 mp4 — English（51MB）</span></a>
+      <a class="btn ghost" href="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_Trailer_zh.mp4" download><span class="l-ja">トレーラー mp4 — 中文（51MB）</span><span class="l-en">Trailer mp4 — 中文（51MB）</span><span class="l-zh">预告片 mp4 — 中文（51MB）</span></a>
     </div>
   </div>
 </section>
 
-<!-- ============ 概要 ============ -->
 <section id="about">
   <div class="wrap">
-
-    <!-- 日本語 -->
     <div class="l-ja">
       <h2>概要</h2>
-      <p>『Desktop Forge』は、作業中のデスクトップの片隅に置いたまま進行する、放置型の制作・経営シミュレーションです。自律的に動く職人たちを見守りながら剣を打ち、その剣を冒険者へ託し、世界へ送り出します。</p>
-      <p>工房の職人には、能力だけでなく200種類以上の個性と、得意分野、好き嫌いがあります。プレイヤーは一人ずつ指示を出すのではなく、任せる仕事を決めます。職人たちは自分で採集・加工・鍛造・休憩を選んで動き、誰をどの工程に置くかが、工房の流れと完成する剣を変えていきます。日々の交流で感情には波が生まれ、その気分は仕事の調子にも、出来上がる剣にも表れます。</p>
-      <p>投入した素材、担当した職人、そのときの感情や作業の出来によって、剣は一本ごとに切れ味・耐久力・エンチャントの配分と品質が変わります。打ち上がったばかりの剣は真価が分からず、鑑定を進めることで段階的に明らかになります。</p>
-      <p>工房の外には、8つの町と、魔物の巣と、争う3つの国があります。市場と戦争と魔物は、プレイヤーの操作とは関わりなく毎日動きます。隊商が街道を通って素材を運び、巣が荒れれば荷は細り、戦で道が塞がれば隊商はそもそも来ません。そしてその世界を動かせるのもまた、あなたが打った剣だけです。冒険者が巣を討って帰れば魔物は減り、国の求めに応じて納めた剣はその国の装備となって戦線を押し、町を治める国さえ変えてしまいます。</p>
-      <p>鑑定を終えた剣は、工房を訪れた冒険者へ託します。冒険者は工房の従業員ではありません。育てることも、呼び戻すこともできず、プレイヤーが関与できるのは彼らが持つ剣だけです。行き先ごとに求められる剣の形は異なり、求めに応えた剣は冒険者を最後まで運び、報酬と名声を積んだログとして返ってきます。力の足りない剣を持たせた冒険者は、二度と工房へ戻りません。その顛末は工房の年表に刻まれ、消えることはありません。</p>
-
+      <p>『Desktop Forge』は、作業中のデスクトップの片隅に置いたまま進行する、放置型の制作・経営シミュレーションです。自律的に動く職人たちを見守りながら剣を打ち、その剣を冒険者へ託して、ダンジョンの奥へ送り出します。2026年12月7日に Steam で発売、基本プレイ無料です。</p>
+      <p>職人には、能力だけでなく200種類以上の個性と、得意分野、好き嫌いがあります。プレイヤーは一人ずつ指示を出すのではなく、任せる仕事を決めます。職人たちは自分で採集・加工・鍛造・休憩を選んで動き、誰をどの工程に置くかが、工房の流れと完成する剣を変えていきます。個性は働くほど育ち、育て上げた職人はその個性を弟子へ継承できます。</p>
+      <p>投入した素材、担当した職人、そのときの気分と腕によって、剣は一本ごとに切れ味・耐久力・エンチャントの配分と品質が変わります。打ち上がったばかりの剣は真価が分からず、鑑定を進めることで段階的に明らかになります。</p>
+      <p>工房の外には、8つの町と、町ごとに1つずつ、8つのダンジョンがあります。魔物の荒れはプレイヤーが見ていない間も毎日満ち引きし、荒れたまま放っておかれた巣からは、強い魔物が這い出して隣の町を襲います。その世界に手を伸ばせるのは、あなたが打った剣だけです。</p>
+      <p>剣は、工房を訪れた冒険者へ託します。冒険者は工房の従業員ではありません。指揮することも、呼び戻すこともできず、関われるのは彼らが持つ剣だけです。求めに応えた剣は冒険者を最後まで運び、報酬と名声、そして次の剣の材料になる魔物の素材を持ち帰ります。力の足りない剣を持たせた冒険者は、二度と工房へ戻りません。</p>
+      <p>良い素材を産する3つの村とは、依頼に応えるほど縁が深まり、町では手に入らない希少な素材が届くようになります。品評会では、打った剣を親方たちの剣と並べ、9人の審査員のもとで順位と特別賞を競います。</p>
       <h3>特徴</h3>
       <ul>
         <li>デスクトップ常駐 — 片隅の小さなウィンドウで動き続ける工房</li>
         <li>自律する職人 — 仕事の方針だけを決め、働く様子を見守る放置型シミュレーション</li>
-        <li>200種類以上の個性 — 得意分野、好き嫌い、その日の感情が仕事の出来を左右する</li>
-        <li>一本ごとに違う剣 — 素材、職人、感情、運が、性能の配分と品質に表れる</li>
+        <li>200種類以上の個性 — 得意分野、相性、その日の気分が仕事の出来を左右する</li>
+        <li>育てて、継ぐ — 個性は働くほど育ち、弟子へ継承して代を重ねられる</li>
+        <li>一本ごとに違う剣 — 素材、職人、気分、腕が、性能の配分と品質に表れる</li>
         <li>一振りに命が懸かる — 力の足りない剣は砕け、持ち主は還らず、年表に記録だけが残る</li>
-        <li>動き続ける世界 — 8つの町、魔物の巣、争う3国が、あなたが見ていない間も毎日動く</li>
-        <li>剣が世界を変える — 討伐は巣を鎮め、納めた剣は戦線を押し、町を治める国を変える</li>
+        <li>動き続ける世界 — 8つの町と8つのダンジョンが、あなたが見ていない間も動く</li>
+        <li>村と品評会 — 村との縁で希少な素材を得て、親方たちと剣の出来を競う</li>
         <li>長く追える目標 — 図鑑の最高記録、工房拡張ツリー、年表、Steamランキング</li>
+        <li>基本プレイ無料 — DLC は職人や倉庫などの枠を足すもので、剣の強さは売らない。DLC がなくても遊べる内容は同じ</li>
       </ul>
-
       <h3>製品情報</h3>
-      <table class="facts">
-        <tr><th>タイトル</th><td>Desktop Forge</td></tr>
-        <tr><th>ジャンル</th><td>放置・制作経営シミュレーション / デスクトップコンパニオン</td></tr>
-        <tr><th>プラットフォーム</th><td>PC（Windows / Steam）</td></tr>
-        <tr><th>対応言語</th><td>日本語、英語、簡体字中国語（テキスト・音声なし）</td></tr>
-        <tr><th>発売時期</th><td>2027年前半 予定</td></tr>
-        <tr><th>価格</th><td>未定</td></tr>
-        <tr><th>デモ版</th><td>2026年9月 公開予定</td></tr>
-        <tr><th>開発</th><td>Nulpoyo（個人開発）</td></tr>
-        <tr><th>Steam</th><td><a href="https://store.steampowered.com/app/5016990/">store.steampowered.com/app/5016990/</a></td></tr>
-      </table>
-
+<table class="facts">
+  <tr><th>タイトル</th><td>Desktop Forge</td></tr>
+  <tr><th>ジャンル</th><td>放置・制作経営シミュレーション / デスクトップコンパニオン</td></tr>
+  <tr><th>プラットフォーム</th><td>PC（Windows / Steam）</td></tr>
+  <tr><th>対応言語</th><td>日本語、英語、簡体字中国語（テキスト・音声なし）</td></tr>
+  <tr><th>発売日</th><td>2026年12月7日</td></tr>
+  <tr><th>価格</th><td>基本プレイ無料（DLC あり）</td></tr>
+  <tr><th>開発</th><td>Nulpoyo（個人開発）</td></tr>
+  <tr><th>Steam</th><td><a href="https://store.steampowered.com/app/5016990/">store.steampowered.com/app/5016990/</a></td></tr>
+</table>
       <h3>開発者</h3>
       <p>Nulpoyo（ぬるぽよ）。日本の会社員。本業のかたわら、個人でゲームを制作しています。</p>
       <p>放置ゲームが好きで、画面の右下でゲームが動いているだけで作業のモチベーションが上がります。その感覚そのものを形にしたくて作りました。</p>
@@ -233,41 +207,38 @@
       <p>作り手としても遊び手としても「やり込めるゲーム」が好きで、放っておくと難易度が高くなりがちです。『Desktop Forge』でも、デスクトップの片隅で眺めていられる手触りと、数字を詰めていく余地の両立を狙って、バランス調整に最も時間をかけています。</p>
       <p>自分だけの職人の組み合わせを見つけて、最強の一本を打ってみてください。そしてその剣を冒険者に託し、どこまで深く潜れるか試してみてほしいです。</p>
     </div>
-
-    <!-- English -->
     <div class="l-en">
       <h2>About</h2>
-      <p>Desktop Forge is an idle simulation that runs in a small window at the edge of your desktop while you work. You watch autonomous artisans forge swords, hand those swords to the adventurers who visit, and send them out into the world.</p>
-      <p>Every artisan has more than a set of stats: over 200 traits, plus their own specialties, likes and dislikes. You never direct them move by move — you decide which jobs each of them is allowed to take, and they choose when to gather, process, forge or rest. Who you put on which stage shapes the flow of the workshop and the swords that come out of it. Everyday interactions make moods rise and fall, and those moods show in the work and in the blades.</p>
-      <p>The materials used, the artisans involved, their moods and the quality of their work shape how each sword splits between edge, durability and enchantment, and how well it is made. A newly forged blade hides its true nature; appraisal uncovers it step by step.</p>
-      <p>Beyond your walls lie eight towns, the monster dens beside them, and three nations at war. Markets, war and monsters move every day, whether or not you are watching: caravans carry materials down the roads, a restless den thins out the loads, and fighting can cut a road so no caravan comes at all. And the only thing that moves that world is, again, the sword you forged. Every den your adventurers clear thins out the monsters; blades delivered to a nation's commission become its equipment, push the front line, and can change which nation rules a town.</p>
-      <p>Appraised swords go to the adventurers who visit your workshop. They are not your employees — you cannot train them, command them, or bring them home. The only thing you control is the sword in their hands. Every destination asks for a different shape of sword: a blade that answers what the road demands carries its bearer through to the end and comes back as a log full of coin and renown. An adventurer sent out with a blade that isn't good enough never returns at all. What happened is written into your workshop's chronicle, and it stays there.</p>
-
+      <p>Desktop Forge is an idle crafting and management sim that runs in a small window at the edge of your desktop while you work. You watch autonomous artisans forge swords, then hand those swords to adventurers and send them into the depths of the dungeons. It launches on Steam on December 7, 2026, free to play.</p>
+      <p>Every artisan has more than a set of stats: over 200 traits, plus their own specialties, likes and dislikes. You never direct them move by move — you decide which jobs each of them may take, and they choose when to gather, process, forge or rest. Who you put on which stage shapes the flow of the workshop and the swords that come out of it. Traits grow the more they work, and a seasoned artisan can pass a trait on to an apprentice.</p>
+      <p>The materials used, the artisans involved, their mood and their skill shape how each sword splits between edge, durability and enchantment, and how fine it turns out. A newly forged blade hides its true nature; appraisal uncovers it step by step.</p>
+      <p>Beyond your walls lie eight towns, each with a dungeon of its own. The monsters rise and settle every day, whether or not you are watching, and a den left to rage for too long lets something strong crawl out to attack the town beside it. The only thing that reaches into that world is the sword you forged.</p>
+      <p>Your swords go to the adventurers who visit the workshop. They are not your employees — you cannot command them or call them back. The only thing you have any say in is the blade in their hands. A sword that answers what the dungeon demands carries its bearer through to the end, and they come back with coin, renown, and monster materials for your next sword. Send someone out with a blade that isn&#x27;t good enough, and they never return.</p>
+      <p>Three villages produce the finest materials. The more of their requests you answer, the deeper your bond grows, and their caravans start bringing rare materials no town will sell you. At exhibitions, your blades stand beside those of master smiths before nine judges, competing for rank and special prizes.</p>
       <h3>Key features</h3>
       <ul>
-        <li>A desktop companion — a compact workshop that keeps moving in the corner of your screen</li>
-        <li>Autonomous artisans — set the work policy and watch an idle workshop run itself</li>
-        <li>Over 200 traits — specialties, likes, dislikes and the mood of the day shape the work</li>
-        <li>A different sword every time — materials, artisans, emotions and luck show in its stats and quality</li>
-        <li>A life on every blade — a weak sword breaks, its bearer never returns, and only the record remains</li>
-        <li>A world that keeps moving — eight towns, monster dens and three warring nations move on without you</li>
-        <li>Swords that change the world — clearing dens calms them; delivered blades push front lines and change who rules</li>
-        <li>Long-term goals — codex records, a workshop expansion tree, a chronicle, and Steam leaderboards</li>
+        <li>A desktop companion — A compact workshop that keeps moving in the corner of your screen</li>
+        <li>Autonomous artisans — Set the work policy and watch an idle workshop run itself</li>
+        <li>Over 200 traits — Specialties, likes, dislikes, and the mood of the day shape the work</li>
+        <li>Raise them, pass it on — Traits grow with work and can be inherited by apprentices across generations</li>
+        <li>A different sword every time — Materials, artisans, mood, and skill show in its stats and quality</li>
+        <li>A life on every blade — A weak sword breaks, its bearer never returns, and only the record remains</li>
+        <li>A world that keeps moving — Eight towns and eight dungeons move on without you</li>
+        <li>Villages and exhibitions — Earn rare materials through village bonds and pit your blades against master smiths</li>
+        <li>Long-term goals — Codex records, a workshop expansion tree, a chronicle, and Steam leaderboards</li>
+        <li>Free to play — DLC adds room (artisans, warehouse space, and more), never sword power. Everything you can do is the same without it</li>
       </ul>
-
       <h3>Fact sheet</h3>
-      <table class="facts">
-        <tr><th>Title</th><td>Desktop Forge</td></tr>
-        <tr><th>Genre</th><td>Idle crafting &amp; management sim / desktop companion</td></tr>
-        <tr><th>Platform</th><td>PC (Windows / Steam)</td></tr>
-        <tr><th>Languages</th><td>English, Japanese, Simplified Chinese (text; no voice acting)</td></tr>
-        <tr><th>Release</th><td>H1 2027</td></tr>
-        <tr><th>Price</th><td>TBA</td></tr>
-        <tr><th>Demo</th><td>Planned for September 2026</td></tr>
-        <tr><th>Developer</th><td>Nulpoyo (solo)</td></tr>
-        <tr><th>Steam</th><td><a href="https://store.steampowered.com/app/5016990/">store.steampowered.com/app/5016990/</a></td></tr>
-      </table>
-
+<table class="facts">
+  <tr><th>Title</th><td>Desktop Forge</td></tr>
+  <tr><th>Genre</th><td>Idle crafting &amp; management sim / desktop companion</td></tr>
+  <tr><th>Platform</th><td>PC (Windows / Steam)</td></tr>
+  <tr><th>Languages</th><td>English, Japanese, Simplified Chinese (text; no voice acting)</td></tr>
+  <tr><th>Release</th><td>December 7, 2026</td></tr>
+  <tr><th>Price</th><td>Free to play (optional DLC)</td></tr>
+  <tr><th>Developer</th><td>Nulpoyo (solo)</td></tr>
+  <tr><th>Steam</th><td><a href="https://store.steampowered.com/app/5016990/">store.steampowered.com/app/5016990/</a></td></tr>
+</table>
       <h3>Developer</h3>
       <p>Nulpoyo. A solo developer based in Japan, making games alongside a full-time office job.</p>
       <p>I love idle games. Just having one running in the bottom-right corner of my screen makes me want to keep working. I wanted to build that feeling itself.</p>
@@ -275,185 +246,211 @@
       <p>I like games with a lot to chew on — which means mine tend to end up harder than I intended. Most of the work on Desktop Forge has gone into balancing: keeping it something you can leave running at the edge of your screen, while still leaving numbers worth pushing on.</p>
       <p>Find your own combination of smiths and forge the strongest blade you can. Then hand it to an adventurer and see how deep they get.</p>
     </div>
-
+    <div class="l-zh">
+      <h2>概要</h2>
+      <p>《Desktop Forge》是一款放置型制作经营模拟游戏，在你工作时于桌面角落的小窗口中持续运转。观察自主行动的工匠们铸剑，再把剑托付给冒险者，送他们深入地下城。本作将于2026年12月7日在 Steam 发售，基本免费游玩。</p>
+      <p>每位工匠拥有的不只是能力数值，还有200多种特质，以及各自的擅长领域、喜好与厌恶。你不需要逐一下达指示，只需决定交给他们的工作，工匠们便会自行选择采集、加工、锻造或休息。让谁负责哪一道工序，会改变工坊的运转方式，也会改变最终铸成的剑。特质会随着工作而成长，经验丰富的工匠还能把特质传承给弟子。</p>
+      <p>所用的素材、负责的工匠、当时的心情与手艺，都会让每把剑的锋利、耐久、附魔分配与品质产生变化。刚刚铸成的剑不会立刻显露真正的价值，随着鉴定推进才会逐步揭晓。</p>
+      <p>工坊之外，有8座城镇，每座城镇旁各有一座地下城。即使你没在看，魔物的躁动也每天起起落落；长期无人问津的巢穴会爬出强大的魔物，袭击邻近的城镇。能把手伸进那个世界的，只有你铸的剑。</p>
+      <p>剑会托付给造访工坊的冒险者。冒险者不是工坊的员工，你无法指挥他们，也无法召他们回来，你唯一能左右的只有他们手中的剑。合乎所求的剑能陪伴冒险者走完全程，带回报酬、声望，以及成为下一把剑材料的魔物素材。如果交给冒险者的剑力量不足，他们将再也无法回到工坊。</p>
+      <p>出产上等素材的3个村庄，越是回应他们的委托，情谊就越深厚，村里的商队也会运来城镇里买不到的稀有素材。在品评会上，你的剑将与师傅们的剑并列，由9位评审评定名次与特别奖。</p>
+      <h3>特色</h3>
+      <ul>
+        <li>常驻桌面 — 在桌面一角的小窗口中持续运转的工坊</li>
+        <li>自主行动的工匠 — 只需决定工作方针，观察他们自行工作的放置模拟</li>
+        <li>200多种特质 — 擅长领域、合不合得来与当天的心情都会影响成果</li>
+        <li>培养与传承 — 特质随工作成长，并能传承给弟子，代代相传</li>
+        <li>每把剑都不相同 — 素材、工匠、心情与手艺，都会体现在参数分配与品质上</li>
+        <li>一把剑系着一条命 — 力量不足的剑会折断，持剑者一去不返，只在年表中留下纪录</li>
+        <li>不停运转的世界 — 8座城镇与8座地下城，在你没看的时候也照样变化</li>
+        <li>村庄与品评会 — 凭借与村庄的情谊获得稀有素材，与师傅们比拼剑的成色</li>
+        <li>值得长期追求的目标 — 图鉴最高纪录、工坊扩建树、年表与 Steam 排行榜</li>
+        <li>基本免费游玩 — DLC 只增加工匠、仓库等名额，不出售剑的强度。没有 DLC，能玩的内容也完全相同</li>
+      </ul>
+      <h3>产品信息</h3>
+<table class="facts">
+  <tr><th>标题</th><td>Desktop Forge</td></tr>
+  <tr><th>类型</th><td>放置制作经营模拟 / 桌面伴侣</td></tr>
+  <tr><th>平台</th><td>PC（Windows / Steam）</td></tr>
+  <tr><th>支持语言</th><td>简体中文、英语、日语（文本，无语音）</td></tr>
+  <tr><th>发售日期</th><td>2026年12月7日</td></tr>
+  <tr><th>价格</th><td>基本免费游玩（另有 DLC）</td></tr>
+  <tr><th>开发</th><td>Nulpoyo（个人开发）</td></tr>
+  <tr><th>Steam</th><td><a href="https://store.steampowered.com/app/5016990/">store.steampowered.com/app/5016990/</a></td></tr>
+</table>
+      <h3>开发者</h3>
+      <p>Nulpoyo。在日本工作的上班族，在本职工作之余独自开发游戏。</p>
+      <p>我喜欢放置游戏。只要屏幕右下角有游戏在运转，工作的干劲就会提升。我想把这种感觉本身做成一款游戏。</p>
+      <p>之所以让生命的分量这么重，是因为这样交出去的剑才会闪耀。想到自己铸的剑掌握着冒险者的命运，铸剑时也会更加投入。想象把耐久为0的剑交给冒险者，在冒险途中“啊，坏掉了”的场面，也单纯觉得很有趣。</p>
+      <p>无论作为开发者还是玩家，我都喜欢“值得深入钻研的游戏”，一不留神难度就会变高。在《Desktop Forge》中，我也力求兼顾“能在桌面一角静静观看”的手感与“值得钻研数值”的空间，在平衡调整上花了最多的时间。</p>
+      <p>请找到属于你自己的工匠组合，铸出最强的一把剑。然后把它托付给冒险者，看看他们能潜入多深。</p>
+    </div>
   </div>
 </section>
 
-<!-- ============ 素材 ============ -->
 <section id="media">
   <div class="wrap">
-    <h2 class="l-ja">スクリーンショット</h2>
-    <h2 class="l-en">Screenshots</h2>
-    <p class="lead l-ja">一覧は表示用の縮小版です。<strong>クリックすると無加工の原寸（1920×1080）が開きます。</strong>日本語UI・英語UIの両方を用意しており、上の言語切り替えで入れ替わります。</p>
-    <p class="lead l-en">The grid shows downscaled previews. <strong>Click any shot for the unmodified original (1920×1080).</strong> Japanese-UI versions are available too — use the language switch above.</p>
-
+    <h2 class="l-ja">スクリーンショット</h2><h2 class="l-en">Screenshots</h2><h2 class="l-zh">截图</h2>
+    <p class="lead l-ja">一覧は表示用の縮小版です。<strong>クリックすると無加工の原寸（1920×1080）が開きます。</strong>日本語・英語・中国語の UI を用意しており、上の言語切り替えで入れ替わります。</p><p class="lead l-en">The grid shows downscaled previews. <strong>Click any shot for the unmodified original (1920×1080).</strong> Japanese- and Chinese-UI versions are available too — use the language switch above.</p><p class="lead l-zh">列表中为缩小的预览图。<strong>点击即可打开未经加工的原图（1920×1080）。</strong>提供中文、英文与日文界面版本，可通过上方的语言切换更换。</p>
     <div class="grid" id="shots">
       <figure>
-        <a class="l-ja" href="assets/images/01_desktop_ja.png"><img src="assets/thumbs/01_desktop_ja.webp" alt="Running at the edge of your desktop while you work" loading="lazy"></a>
+        <a class="l-ja" href="assets/images/01_desktop_ja.png"><img src="assets/thumbs/01_desktop_ja.webp" alt="作業の傍らで、デスクトップの隅に" loading="lazy"></a>
         <a class="l-en" href="assets/images/01_desktop_en.png"><img src="assets/thumbs/01_desktop_en.webp" alt="Running at the edge of your desktop while you work" loading="lazy"></a>
-        <figcaption><span class="l-ja">作業の傍らで、デスクトップの隅に</span><span class="l-en">Running at the edge of your desktop while you work</span></figcaption>
+        <a class="l-zh" href="assets/images/01_desktop_zh.png"><img src="assets/thumbs/01_desktop_zh.webp" alt="工作时，在桌面一角运转" loading="lazy"></a>
+        <figcaption><span class="l-ja">作業の傍らで、デスクトップの隅に</span><span class="l-en">Running at the edge of your desktop while you work</span><span class="l-zh">工作时，在桌面一角运转</span></figcaption>
       </figure>
       <figure>
-        <a class="l-ja" href="assets/images/02_workshop_ja.png"><img src="assets/thumbs/02_workshop_ja.webp" alt="The workshop — smiths working on their own" loading="lazy"></a>
-        <a class="l-en" href="assets/images/02_workshop_en.png"><img src="assets/thumbs/02_workshop_en.webp" alt="The workshop — smiths working on their own" loading="lazy"></a>
-        <figcaption><span class="l-ja">工房。職人たちが自分で動く</span><span class="l-en">The workshop — smiths working on their own</span></figcaption>
+        <a class="l-ja" href="assets/images/02_workshop_ja.png"><img src="assets/thumbs/02_workshop_ja.webp" alt="仕事を任せると、職人が自分で動く" loading="lazy"></a>
+        <a class="l-en" href="assets/images/02_workshop_en.png"><img src="assets/thumbs/02_workshop_en.webp" alt="Assign the work, and the artisans move on their own" loading="lazy"></a>
+        <a class="l-zh" href="assets/images/02_workshop_zh.png"><img src="assets/thumbs/02_workshop_zh.webp" alt="分配好工作，工匠们便会自行行动" loading="lazy"></a>
+        <figcaption><span class="l-ja">仕事を任せると、職人が自分で動く</span><span class="l-en">Assign the work, and the artisans move on their own</span><span class="l-zh">分配好工作，工匠们便会自行行动</span></figcaption>
       </figure>
       <figure>
-        <a class="l-ja" href="assets/images/03_appraisal_ja.png"><img src="assets/thumbs/03_appraisal_ja.webp" alt="The warehouse, and appraising a finished sword" loading="lazy"></a>
-        <a class="l-en" href="assets/images/03_appraisal_en.png"><img src="assets/thumbs/03_appraisal_en.webp" alt="The warehouse, and appraising a finished sword" loading="lazy"></a>
-        <figcaption><span class="l-ja">倉庫と、打ち上がった剣の鑑定</span><span class="l-en">The warehouse, and appraising a finished sword</span></figcaption>
+        <a class="l-ja" href="assets/images/12_forge_ja.png"><img src="assets/thumbs/12_forge_ja.webp" alt="倉庫の素材が、鍛冶場で剣になる" loading="lazy"></a>
+        <a class="l-en" href="assets/images/12_forge_en.png"><img src="assets/thumbs/12_forge_en.webp" alt="Materials from the warehouse become a sword at the forge" loading="lazy"></a>
+        <a class="l-zh" href="assets/images/12_forge_zh.png"><img src="assets/thumbs/12_forge_zh.webp" alt="仓库里的素材，在锻造台化作一把剑" loading="lazy"></a>
+        <figcaption><span class="l-ja">倉庫の素材が、鍛冶場で剣になる</span><span class="l-en">Materials from the warehouse become a sword at the forge</span><span class="l-zh">仓库里的素材，在锻造台化作一把剑</span></figcaption>
       </figure>
       <figure>
-        <a class="l-ja" href="assets/images/04a_adventure_destination_ja.png"><img src="assets/thumbs/04a_adventure_destination_ja.webp" alt="Choosing a destination, and handing over a sword" loading="lazy"></a>
-        <a class="l-en" href="assets/images/04a_adventure_destination_en.png"><img src="assets/thumbs/04a_adventure_destination_en.webp" alt="Choosing a destination, and handing over a sword" loading="lazy"></a>
-        <figcaption><span class="l-ja">冒険の行き先を選び、剣を託す</span><span class="l-en">Choosing a destination, and handing over a sword</span></figcaption>
+        <a class="l-ja" href="assets/images/05_person_detail_ja.png"><img src="assets/thumbs/05_person_detail_ja.webp" alt="能力、個性、相性。職人はひとりずつ違う" loading="lazy"></a>
+        <a class="l-en" href="assets/images/05_person_detail_en.png"><img src="assets/thumbs/05_person_detail_en.webp" alt="Stats, traits and affinities — no two artisans alike" loading="lazy"></a>
+        <a class="l-zh" href="assets/images/05_person_detail_zh.png"><img src="assets/thumbs/05_person_detail_zh.webp" alt="能力、特质与合得来的倾向，每位工匠都不相同" loading="lazy"></a>
+        <figcaption><span class="l-ja">能力、個性、相性。職人はひとりずつ違う</span><span class="l-en">Stats, traits and affinities — no two artisans alike</span><span class="l-zh">能力、特质与合得来的倾向，每位工匠都不相同</span></figcaption>
       </figure>
       <figure>
-        <a class="l-ja" href="assets/images/04b_adventure_log_ja.png"><img src="assets/thumbs/04b_adventure_log_ja.webp" alt="The adventure log: what came back, and what didn't" loading="lazy"></a>
-        <a class="l-en" href="assets/images/04b_adventure_log_en.png"><img src="assets/thumbs/04b_adventure_log_en.webp" alt="The adventure log: what came back, and what didn't" loading="lazy"></a>
-        <figcaption><span class="l-ja">冒険ログ。持ち帰ったもの、失ったもの</span><span class="l-en">The adventure log: what came back, and what didn't</span></figcaption>
+        <a class="l-ja" href="assets/images/13_inheritance_ja.png"><img src="assets/thumbs/13_inheritance_ja.webp" alt="育てた個性を、弟子へ継承する" loading="lazy"></a>
+        <a class="l-en" href="assets/images/13_inheritance_en.png"><img src="assets/thumbs/13_inheritance_en.webp" alt="Passing a seasoned artisan&#x27;s traits on to an apprentice" loading="lazy"></a>
+        <a class="l-zh" href="assets/images/13_inheritance_zh.png"><img src="assets/thumbs/13_inheritance_zh.webp" alt="把培养出的特质传承给弟子" loading="lazy"></a>
+        <figcaption><span class="l-ja">育てた個性を、弟子へ継承する</span><span class="l-en">Passing a seasoned artisan&#x27;s traits on to an apprentice</span><span class="l-zh">把培养出的特质传承给弟子</span></figcaption>
       </figure>
       <figure>
-        <a class="l-ja" href="assets/images/04c_adventure_death_ja.png"><img src="assets/thumbs/04c_adventure_death_ja.webp" alt="Some adventurers never come back" loading="lazy"></a>
+        <a class="l-ja" href="assets/images/04a_adventure_destination_ja.png"><img src="assets/thumbs/04a_adventure_destination_ja.webp" alt="ダンジョンを選び、冒険者に剣を託す" loading="lazy"></a>
+        <a class="l-en" href="assets/images/04a_adventure_destination_en.png"><img src="assets/thumbs/04a_adventure_destination_en.webp" alt="Choosing a dungeon and handing a sword to an adventurer" loading="lazy"></a>
+        <a class="l-zh" href="assets/images/04a_adventure_destination_zh.png"><img src="assets/thumbs/04a_adventure_destination_zh.webp" alt="选择地下城，把剑托付给冒险者" loading="lazy"></a>
+        <figcaption><span class="l-ja">ダンジョンを選び、冒険者に剣を託す</span><span class="l-en">Choosing a dungeon and handing a sword to an adventurer</span><span class="l-zh">选择地下城，把剑托付给冒险者</span></figcaption>
+      </figure>
+      <figure>
+        <a class="l-ja" href="assets/images/04c_adventure_death_ja.png"><img src="assets/thumbs/04c_adventure_death_ja.webp" alt="訃報。冒険者は、還らないこともある" loading="lazy"></a>
         <a class="l-en" href="assets/images/04c_adventure_death_en.png"><img src="assets/thumbs/04c_adventure_death_en.webp" alt="Some adventurers never come back" loading="lazy"></a>
-        <figcaption><span class="l-ja">訃報。冒険者は、還らないこともある</span><span class="l-en">Some adventurers never come back</span></figcaption>
+        <a class="l-zh" href="assets/images/04c_adventure_death_zh.png"><img src="assets/thumbs/04c_adventure_death_zh.webp" alt="讣告。冒险者有时再也回不来" loading="lazy"></a>
+        <figcaption><span class="l-ja">訃報。冒険者は、還らないこともある</span><span class="l-en">Some adventurers never come back</span><span class="l-zh">讣告。冒险者有时再也回不来</span></figcaption>
       </figure>
       <figure>
-        <a class="l-ja" href="assets/images/05_person_detail_ja.png"><img src="assets/thumbs/05_person_detail_ja.webp" alt="A smith's traits, likes and mood" loading="lazy"></a>
-        <a class="l-en" href="assets/images/05_person_detail_en.png"><img src="assets/thumbs/05_person_detail_en.webp" alt="A smith's traits, likes and mood" loading="lazy"></a>
-        <figcaption><span class="l-ja">職人の個性・好き嫌い・心情</span><span class="l-en">A smith's traits, likes and mood</span></figcaption>
+        <a class="l-ja" href="assets/images/03_appraisal_ja.png"><img src="assets/thumbs/03_appraisal_ja.webp" alt="いろいろな剣と、鑑定で明らかになる値" loading="lazy"></a>
+        <a class="l-en" href="assets/images/03_appraisal_en.png"><img src="assets/thumbs/03_appraisal_en.webp" alt="A warehouse of swords, and appraisal revealing their worth" loading="lazy"></a>
+        <a class="l-zh" href="assets/images/03_appraisal_zh.png"><img src="assets/thumbs/03_appraisal_zh.webp" alt="各式各样的剑，以及鉴定揭晓的价值" loading="lazy"></a>
+        <figcaption><span class="l-ja">いろいろな剣と、鑑定で明らかになる値</span><span class="l-en">A warehouse of swords, and appraisal revealing their worth</span><span class="l-zh">各式各样的剑，以及鉴定揭晓的价值</span></figcaption>
       </figure>
       <figure>
-        <a class="l-ja" href="assets/images/06_codex_ja.png"><img src="assets/thumbs/06_codex_ja.webp" alt="The codex of every sword you have forged" loading="lazy"></a>
-        <a class="l-en" href="assets/images/06_codex_en.png"><img src="assets/thumbs/06_codex_en.webp" alt="The codex of every sword you have forged" loading="lazy"></a>
-        <figcaption><span class="l-ja">図鑑。打った剣の記録が残る</span><span class="l-en">The codex of every sword you have forged</span></figcaption>
+        <a class="l-ja" href="assets/images/04b_adventure_log_ja.png"><img src="assets/thumbs/04b_adventure_log_ja.webp" alt="冒険ログ。剣がどう戦ったかが返ってくる" loading="lazy"></a>
+        <a class="l-en" href="assets/images/04b_adventure_log_en.png"><img src="assets/thumbs/04b_adventure_log_en.webp" alt="The adventure log: how your blade fared" loading="lazy"></a>
+        <a class="l-zh" href="assets/images/04b_adventure_log_zh.png"><img src="assets/thumbs/04b_adventure_log_zh.webp" alt="冒险日志：你的剑表现如何" loading="lazy"></a>
+        <figcaption><span class="l-ja">冒険ログ。剣がどう戦ったかが返ってくる</span><span class="l-en">The adventure log: how your blade fared</span><span class="l-zh">冒险日志：你的剑表现如何</span></figcaption>
       </figure>
       <figure>
-        <a class="l-ja" href="assets/images/07_expansion_tree_ja.png"><img src="assets/thumbs/07_expansion_tree_ja.webp" alt="The workshop expansion tree" loading="lazy"></a>
-        <a class="l-en" href="assets/images/07_expansion_tree_en.png"><img src="assets/thumbs/07_expansion_tree_en.webp" alt="The workshop expansion tree" loading="lazy"></a>
-        <figcaption><span class="l-ja">工房拡張ツリー</span><span class="l-en">The workshop expansion tree</span></figcaption>
+        <a class="l-ja" href="assets/images/14_caravan_ja.png"><img src="assets/thumbs/14_caravan_ja.webp" alt="村の隊商が、希少な素材を運んでくる" loading="lazy"></a>
+        <a class="l-en" href="assets/images/14_caravan_en.png"><img src="assets/thumbs/14_caravan_en.webp" alt="A village caravan brings rare materials" loading="lazy"></a>
+        <a class="l-zh" href="assets/images/14_caravan_zh.png"><img src="assets/thumbs/14_caravan_zh.webp" alt="村庄的商队运来稀有素材" loading="lazy"></a>
+        <figcaption><span class="l-ja">村の隊商が、希少な素材を運んでくる</span><span class="l-en">A village caravan brings rare materials</span><span class="l-zh">村庄的商队运来稀有素材</span></figcaption>
       </figure>
       <figure>
-        <a class="l-ja" href="assets/images/08_recruit_ja.png"><img src="assets/thumbs/08_recruit_ja.webp" alt="Recruiting a smith" loading="lazy"></a>
-        <a class="l-en" href="assets/images/08_recruit_en.png"><img src="assets/thumbs/08_recruit_en.webp" alt="Recruiting a smith" loading="lazy"></a>
-        <figcaption><span class="l-ja">職人を採用する</span><span class="l-en">Recruiting a smith</span></figcaption>
+        <a class="l-ja" href="assets/images/15_exhibition_ja.png"><img src="assets/thumbs/15_exhibition_ja.webp" alt="品評会。親方たちと剣の出来を競う" loading="lazy"></a>
+        <a class="l-en" href="assets/images/15_exhibition_en.png"><img src="assets/thumbs/15_exhibition_en.webp" alt="Exhibitions: pit your blades against master smiths" loading="lazy"></a>
+        <a class="l-zh" href="assets/images/15_exhibition_zh.png"><img src="assets/thumbs/15_exhibition_zh.webp" alt="品评会：与师傅们比拼剑的成色" loading="lazy"></a>
+        <figcaption><span class="l-ja">品評会。親方たちと剣の出来を競う</span><span class="l-en">Exhibitions: pit your blades against master smiths</span><span class="l-zh">品评会：与师傅们比拼剑的成色</span></figcaption>
       </figure>
       <figure>
-        <a class="l-ja" href="assets/images/09_world_map_ja.png"><img src="assets/thumbs/09_world_map_ja.webp" alt="The world map: eight towns, monster dens and three warring nations" loading="lazy"></a>
-        <a class="l-en" href="assets/images/09_world_map_en.png"><img src="assets/thumbs/09_world_map_en.webp" alt="The world map: eight towns, monster dens and three warring nations" loading="lazy"></a>
-        <figcaption><span class="l-ja">世界図。8つの町、魔物の巣、争う3つの国</span><span class="l-en">The world map: eight towns, monster dens and three warring nations</span></figcaption>
-      </figure>
-      <figure>
-        <a class="l-ja" href="assets/images/10_contract_ja.png"><img src="assets/thumbs/10_contract_ja.webp" alt="A nation's commission, bid against rival workshops" loading="lazy"></a>
-        <a class="l-en" href="assets/images/10_contract_en.png"><img src="assets/thumbs/10_contract_en.webp" alt="A nation's commission, bid against rival workshops" loading="lazy"></a>
-        <figcaption><span class="l-ja">受注。納めた剣は国の装備となり、戦線を押す</span><span class="l-en">A commission: the blades you deliver become a nation's equipment</span></figcaption>
-      </figure>
-      <figure>
-        <a class="l-ja" href="assets/images/11_nation_ja.png"><img src="assets/thumbs/11_nation_ja.webp" alt="A nation's detail: equipment supply and the shifting front line" loading="lazy"></a>
-        <a class="l-en" href="assets/images/11_nation_en.png"><img src="assets/thumbs/11_nation_en.webp" alt="A nation's detail: equipment supply and the shifting front line" loading="lazy"></a>
-        <figcaption><span class="l-ja">国の詳細。装備の供給と、押し合う戦線</span><span class="l-en">A nation's detail: equipment supply and the shifting front line</span></figcaption>
+        <a class="l-ja" href="assets/images/16_stray_ja.png"><img src="assets/thumbs/16_stray_ja.webp" alt="放っておいた巣から、強い魔物が出てくる" loading="lazy"></a>
+        <a class="l-en" href="assets/images/16_stray_en.png"><img src="assets/thumbs/16_stray_en.webp" alt="A den left alone lets something strong crawl out" loading="lazy"></a>
+        <a class="l-zh" href="assets/images/16_stray_zh.png"><img src="assets/thumbs/16_stray_zh.webp" alt="无人问津的巢穴，会爬出强大的魔物" loading="lazy"></a>
+        <figcaption><span class="l-ja">放っておいた巣から、強い魔物が出てくる</span><span class="l-en">A den left alone lets something strong crawl out</span><span class="l-zh">无人问津的巢穴，会爬出强大的魔物</span></figcaption>
       </figure>
     </div>
 
-    <h2 style="margin-top:44px;" class="l-ja">ループ動画</h2>
-    <h2 style="margin-top:44px;" class="l-en">Loops</h2>
-    <p class="lead l-ja">記事や投稿にそのままお使いいただけます。UIに文字が入るものは日本語版・英語版の両方を用意しており、上の言語切り替えで入れ替わります。GIF 版が必要な場合はご連絡ください。</p>
-    <p class="lead l-en">Short silent loops, free to embed as-is. The ones with visible UI text come in both languages — use the language switch above. Ask if you need them as GIFs.</p>
-
+    <h2 style="margin-top:44px;"><span class="l-ja">ループ動画</span><span class="l-en">Loops</span><span class="l-zh">循环视频</span></h2>
+    <p class="lead l-ja">音声のない短い動画です。記事や投稿にそのままお使いいただけます。UI の言語は上の言語切り替えで入れ替わります。GIF 版が必要な場合はご連絡ください。</p><p class="lead l-en">Short silent loops, free to embed as-is. The UI language follows the switch above. Ask if you need them as GIFs.</p><p class="lead l-zh">无声的短视频，可直接用于报道与投稿。界面语言随上方的语言切换而变化。如需 GIF 版本，请与我们联系。</p>
     <div class="grid" id="gifs">
       <figure>
-        <video src="assets/gifs/loop_overview.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <figcaption><span class="l-ja">工房の全体像 — <a href="assets/gifs/loop_overview.mp4">ダウンロード</a></span><span class="l-en">The workshop at a glance — <a href="assets/gifs/loop_overview.mp4">download</a></span></figcaption>
-      </figure>
-      <figure>
-        <video src="assets/gifs/loop_workshop.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <figcaption><span class="l-ja">働く職人たち — <a href="assets/gifs/loop_workshop.mp4">ダウンロード</a></span><span class="l-en">Smiths at work — <a href="assets/gifs/loop_workshop.mp4">download</a></span></figcaption>
-      </figure>
-      <figure>
-        <video src="assets/gifs/loop_interact.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <figcaption><span class="l-ja">心情と、職人同士の反応 — <a href="assets/gifs/loop_interact.mp4">ダウンロード</a></span><span class="l-en">Moods and reactions — <a href="assets/gifs/loop_interact.mp4">download</a></span></figcaption>
-      </figure>
-      <figure>
-        <video class="l-ja" src="assets/gifs/loop_appraisal_ja.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <video class="l-en" src="assets/gifs/loop_appraisal.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <figcaption><span class="l-ja">打ち上がった剣の鑑定 — <a href="assets/gifs/loop_appraisal_ja.mp4">ダウンロード</a></span><span class="l-en">Appraising a finished sword — <a href="assets/gifs/loop_appraisal.mp4">download</a></span></figcaption>
+        <video class="l-ja" src="assets/gifs/loop_workshop_ja.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <video class="l-en" src="assets/gifs/loop_workshop.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <video class="l-zh" src="assets/gifs/loop_workshop_zh.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption><span class="l-ja">働く職人と、剣が育つ鍛冶場 — <a href="assets/gifs/loop_workshop_ja.mp4">ダウンロード</a></span><span class="l-en">Artisans at work, and a sword taking shape at the forge — <a href="assets/gifs/loop_workshop.mp4">download</a></span><span class="l-zh">工作中的工匠，与逐渐成形的剑 — <a href="assets/gifs/loop_workshop_zh.mp4">下载</a></span></figcaption>
       </figure>
       <figure>
         <video class="l-ja" src="assets/gifs/loop_traits_ja.mp4" autoplay loop muted playsinline preload="metadata"></video>
         <video class="l-en" src="assets/gifs/loop_traits.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <figcaption><span class="l-ja">個性と好き嫌い — <a href="assets/gifs/loop_traits_ja.mp4">ダウンロード</a></span><span class="l-en">Traits and likes — <a href="assets/gifs/loop_traits.mp4">download</a></span></figcaption>
+        <video class="l-zh" src="assets/gifs/loop_traits_zh.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption><span class="l-ja">2人の職人の能力・個性・相性 — <a href="assets/gifs/loop_traits_ja.mp4">ダウンロード</a></span><span class="l-en">Two artisans&#x27; stats, traits and affinities — <a href="assets/gifs/loop_traits.mp4">download</a></span><span class="l-zh">两位工匠的能力、特质与合得来的倾向 — <a href="assets/gifs/loop_traits_zh.mp4">下载</a></span></figcaption>
+      </figure>
+      <figure>
+        <video class="l-ja" src="assets/gifs/loop_appraisal_ja.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <video class="l-en" src="assets/gifs/loop_appraisal.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <video class="l-zh" src="assets/gifs/loop_appraisal_zh.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption><span class="l-ja">型の違う2本の剣を鑑定する — <a href="assets/gifs/loop_appraisal_ja.mp4">ダウンロード</a></span><span class="l-en">Appraising two different swords — <a href="assets/gifs/loop_appraisal.mp4">download</a></span><span class="l-zh">鉴定两把类型不同的剑 — <a href="assets/gifs/loop_appraisal_zh.mp4">下载</a></span></figcaption>
+      </figure>
+      <figure>
+        <video class="l-ja" src="assets/gifs/loop_exhibition_ja.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <video class="l-en" src="assets/gifs/loop_exhibition.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <video class="l-zh" src="assets/gifs/loop_exhibition_zh.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption><span class="l-ja">品評会の結果発表 — <a href="assets/gifs/loop_exhibition_ja.mp4">ダウンロード</a></span><span class="l-en">Exhibition results — <a href="assets/gifs/loop_exhibition.mp4">download</a></span><span class="l-zh">品评会的结果揭晓 — <a href="assets/gifs/loop_exhibition_zh.mp4">下载</a></span></figcaption>
       </figure>
       <figure class="wide">
         <video class="l-ja" src="assets/gifs/loop_world_map_ja.mp4" autoplay loop muted playsinline preload="metadata"></video>
         <video class="l-en" src="assets/gifs/loop_world_map.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <figcaption><span class="l-ja">見ていない間も動き続ける世界 — <a href="assets/gifs/loop_world_map_ja.mp4">ダウンロード</a></span><span class="l-en">A world that keeps moving without you — <a href="assets/gifs/loop_world_map.mp4">download</a></span></figcaption>
-      </figure>
-      <figure>
-        <video class="l-ja" src="assets/gifs/loop_adventure_depart_ja.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <video class="l-en" src="assets/gifs/loop_adventure_depart.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <figcaption><span class="l-ja">行き先を選び、冒険者を送り出す — <a href="assets/gifs/loop_adventure_depart_ja.mp4">ダウンロード</a></span><span class="l-en">Choosing a destination and sending an adventurer off — <a href="assets/gifs/loop_adventure_depart.mp4">download</a></span></figcaption>
-      </figure>
-      <figure>
-        <video class="l-ja" src="assets/gifs/loop_adventure_log_ja.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <video class="l-en" src="assets/gifs/loop_adventure_log.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <figcaption><span class="l-ja">冒険ログ。帰還と、その顛末 — <a href="assets/gifs/loop_adventure_log_ja.mp4">ダウンロード</a></span><span class="l-en">The adventure log: the return, and how it went — <a href="assets/gifs/loop_adventure_log.mp4">download</a></span></figcaption>
+        <video class="l-zh" src="assets/gifs/loop_world_map_zh.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption><span class="l-ja">見ていない間も動き続ける世界 — <a href="assets/gifs/loop_world_map_ja.mp4">ダウンロード</a></span><span class="l-en">A world that keeps moving without you — <a href="assets/gifs/loop_world_map.mp4">download</a></span><span class="l-zh">你没在看时也不停运转的世界 — <a href="assets/gifs/loop_world_map_zh.mp4">下载</a></span></figcaption>
       </figure>
     </div>
 
-    <h2 style="margin-top:44px;" class="l-ja">ロゴ・キーアート</h2>
-    <h2 style="margin-top:44px;" class="l-en">Logo &amp; key art</h2>
-    <p class="lead l-ja">Steam 用に書き出した原寸です。ロゴは背景が透過した PNG。クリックで原寸が開きます。</p>
-    <p class="lead l-en">Originals as exported for Steam. The logo is a PNG with a transparent background. Click for the full-size file.</p>
-
+    <h2 style="margin-top:44px;"><span class="l-ja">ロゴ・キーアート</span><span class="l-en">Logo &amp; key art</span><span class="l-zh">标志与主视觉</span></h2>
+    <p class="lead l-ja">Steam 用に書き出した原寸です。ロゴは背景が透過した PNG。ロゴとメインカプセルは日本語版もあります。クリックで原寸が開きます。</p><p class="lead l-en">Originals as exported for Steam. The logo is a PNG with a transparent background. Click for the full-size file.</p><p class="lead l-zh">为 Steam 导出的原尺寸图片。标志为透明背景的 PNG。点击即可打开原图。</p>
     <div class="grid" id="branding">
       <figure>
-        <a href="assets/branding/logo_1280x720.png"><img src="assets/branding/logo_1280x720.png" alt="Desktop Forge logo, transparent PNG" loading="lazy"></a>
-        <figcaption><span class="l-ja">ロゴ（透過 PNG、1280×720）</span><span class="l-en">Logo (transparent PNG, 1280×720)</span></figcaption>
+        <a class="l-ja" href="assets/branding/logo_1280x720_ja.png"><img src="assets/branding/logo_1280x720_ja.png" alt="ロゴ（透過 PNG、1280×720）" loading="lazy"></a>
+        <a class="l-en" href="assets/branding/logo_1280x720.png"><img src="assets/branding/logo_1280x720.png" alt="Logo (transparent PNG, 1280×720)" loading="lazy"></a>
+        <a class="l-zh" href="assets/branding/logo_1280x720.png"><img src="assets/branding/logo_1280x720.png" alt="标志（透明 PNG，1280×720）" loading="lazy"></a>
+        <figcaption><span class="l-ja">ロゴ（透過 PNG、1280×720）</span><span class="l-en">Logo (transparent PNG, 1280×720)</span><span class="l-zh">标志（透明 PNG，1280×720）</span></figcaption>
       </figure>
       <figure>
-        <a href="assets/branding/capsule_main_1232x706.png"><img src="assets/branding/capsule_main_1232x706.png" alt="Key art" loading="lazy"></a>
-        <figcaption><span class="l-ja">キーアート / メインカプセル（1232×706）</span><span class="l-en">Key art / main capsule (1232×706)</span></figcaption>
+        <a class="l-ja" href="assets/branding/capsule_main_1232x706_ja.png"><img src="assets/branding/capsule_main_1232x706_ja.png" alt="キーアート / メインカプセル（1232×706）" loading="lazy"></a>
+        <a class="l-en" href="assets/branding/capsule_main_1232x706.png"><img src="assets/branding/capsule_main_1232x706.png" alt="Key art / main capsule (1232×706)" loading="lazy"></a>
+        <a class="l-zh" href="assets/branding/capsule_main_1232x706.png"><img src="assets/branding/capsule_main_1232x706.png" alt="主视觉 / 主胶囊图（1232×706）" loading="lazy"></a>
+        <figcaption><span class="l-ja">キーアート / メインカプセル（1232×706）</span><span class="l-en">Key art / main capsule (1232×706)</span><span class="l-zh">主视觉 / 主胶囊图（1232×706）</span></figcaption>
       </figure>
       <figure>
-        <a href="assets/branding/capsule_header_920x430.png"><img src="assets/branding/capsule_header_920x430.png" alt="Header capsule" loading="lazy"></a>
-        <figcaption><span class="l-ja">ヘッダーカプセル（920×430）</span><span class="l-en">Header capsule (920×430)</span></figcaption>
+        <a href="assets/branding/capsule_header_920x430.png"><img src="assets/branding/capsule_header_920x430.png" alt="Header capsule (920×430)" loading="lazy"></a>
+        <figcaption><span class="l-ja">ヘッダーカプセル（920×430）</span><span class="l-en">Header capsule (920×430)</span><span class="l-zh">页眉胶囊图（920×430）</span></figcaption>
       </figure>
       <figure>
-        <a href="assets/branding/capsule_vertical_748x896.png"><img src="assets/branding/capsule_vertical_748x896.png" alt="Vertical capsule" loading="lazy"></a>
-        <figcaption><span class="l-ja">縦型カプセル（748×896）</span><span class="l-en">Vertical capsule (748×896)</span></figcaption>
+        <a href="assets/branding/capsule_vertical_748x896.png"><img src="assets/branding/capsule_vertical_748x896.png" alt="Vertical capsule (748×896)" loading="lazy"></a>
+        <figcaption><span class="l-ja">縦型カプセル（748×896）</span><span class="l-en">Vertical capsule (748×896)</span><span class="l-zh">竖版胶囊图（748×896）</span></figcaption>
       </figure>
       <figure>
-        <a href="assets/branding/capsule_library_600x900.png"><img src="assets/branding/capsule_library_600x900.png" alt="Library capsule" loading="lazy"></a>
-        <figcaption><span class="l-ja">ライブラリカプセル（600×900）</span><span class="l-en">Library capsule (600×900)</span></figcaption>
+        <a href="assets/branding/capsule_library_600x900.png"><img src="assets/branding/capsule_library_600x900.png" alt="Library capsule (600×900)" loading="lazy"></a>
+        <figcaption><span class="l-ja">ライブラリカプセル（600×900）</span><span class="l-en">Library capsule (600×900)</span><span class="l-zh">库胶囊图（600×900）</span></figcaption>
       </figure>
       <figure>
-        <a href="assets/branding/capsule_small_462x174.png"><img src="assets/branding/capsule_small_462x174.png" alt="Small capsule" loading="lazy"></a>
-        <figcaption><span class="l-ja">小型カプセル（462×174）</span><span class="l-en">Small capsule (462×174)</span></figcaption>
+        <a href="assets/branding/capsule_small_462x174.png"><img src="assets/branding/capsule_small_462x174.png" alt="Small capsule (462×174)" loading="lazy"></a>
+        <figcaption><span class="l-ja">小型カプセル（462×174）</span><span class="l-en">Small capsule (462×174)</span><span class="l-zh">小胶囊图（462×174）</span></figcaption>
       </figure>
       <figure>
-        <a href="assets/branding/hero_3840x1240.png"><img src="assets/branding/hero_3840x1240.png" alt="Hero banner" loading="lazy"></a>
-        <figcaption><span class="l-ja">ヒーローバナー（3840×1240）</span><span class="l-en">Hero banner (3840×1240)</span></figcaption>
+        <a href="assets/branding/hero_3840x1240.png"><img src="assets/branding/hero_3840x1240.png" alt="Hero banner (3840×1240)" loading="lazy"></a>
+        <figcaption><span class="l-ja">ヒーローバナー（3840×1240）</span><span class="l-en">Hero banner (3840×1240)</span><span class="l-zh">主横幅（3840×1240）</span></figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- ============ ダウンロード ============ -->
 <section id="downloads">
   <div class="wrap">
-    <h2 class="l-ja">ダウンロード</h2>
-    <h2 class="l-en">Downloads</h2>
-
+    <h2 class="l-ja">ダウンロード</h2><h2 class="l-en">Downloads</h2><h2 class="l-zh">下载</h2>
     <div class="buttons">
-      <a class="btn" href="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_PressKit.zip" download><span class="l-ja">一括ダウンロード zip（62MB）</span><span class="l-en">Full press kit, zip (62 MB)</span></a>
-      <a class="btn ghost" href="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_Trailer.mp4" download><span class="l-ja">トレーラー mp4（91MB）</span><span class="l-en">Trailer mp4 (91 MB)</span></a>
+      <a class="btn" href="https://github.com/xz585a/desktop-forge-presskit/releases/download/assets/DesktopForge_PressKit.zip" download><span class="l-ja">一括ダウンロード zip（57MB）</span><span class="l-en">Full press kit, zip（57MB）</span><span class="l-zh">完整资料包 zip（57MB）</span></a>
       <a class="btn ghost" href="fact_sheet_ja.txt">fact_sheet_ja.txt</a>
       <a class="btn ghost" href="fact_sheet_en.txt">fact_sheet_en.txt</a>
+      <a class="btn ghost" href="fact_sheet_zh.txt">fact_sheet_zh.txt</a>
     </div>
-
-    <p class="lead l-ja" style="margin-top:14px;">zip にはスクリーンショット26枚（1920×1080 PNG、日本語UI・英語UI 各13枚）、ループ動画8場面 計13ファイル（うち5場面は日本語UI版も収録）、ロゴとカプセル画像7点、ファクトシート（日英）が入っています。トレーラーは容量が大きいため別ダウンロードです（日本語字幕版・英語字幕版）。</p>
-    <p class="lead l-en" style="margin-top:14px;">The zip contains 26 screenshots (1920×1080 PNG — 13 with English UI, 13 with Japanese UI), 8 short loops in 13 files (5 of them also in a Japanese-UI version), the logo and 6 capsule images, and both fact sheets. The trailer is a separate download.</p>
-
+    <p class="lead" style="margin-top:14px;"><span class="l-ja">zip にはスクリーンショット36枚（1920×1080 PNG、日本語・英語・中国語 UI 各12場面）、ループ動画15本（5場面 × 3言語）、ロゴとカプセル画像9点、ファクトシート（日英中）が入っています。トレーラーは容量が大きいため別ダウンロードです。</span><span class="l-en">The zip contains 36 screenshots (1920×1080 PNG — 12 scenes with English, Japanese and Chinese UI), 15 short loops (5 scenes × 3 languages), the logo and capsule images (9 files), and the fact sheets in all three languages. The trailers are separate downloads.</span><span class="l-zh">zip 中包含截图 36 张（1920×1080 PNG，12 个场景 × 中英日三种界面）、循环视频 15 个（5 个场景 × 3 种语言）、标志与胶囊图 9 张，以及中英日三种语言的产品资料。预告片体积较大，请另行下载。</span></p>
     <div class="l-ja">
       <h3>素材の利用について</h3>
       <p>本プレスキットに含まれる画像・動画・テキストは、記事・動画・配信でのご使用が自由です。実況・収益化を含む配信も許可しています。事前・事後のご連絡は不要です。特定の場面のキャプチャや追加の素材が必要でしたら、お気軽にお申し付けください。</p>
@@ -462,52 +459,56 @@
       <h3>Usage permission</h3>
       <p>All assets in this press kit are free to use in articles, videos and streams, including monetized content. No permission or notification needed. If you need a specific scene captured or a different asset, just ask.</p>
     </div>
+    <div class="l-zh">
+      <h3>素材使用许可</h3>
+      <p>本资料包中的图片、视频与文字，可自由用于报道、视频与直播，包括实况与盈利性内容。无需事先或事后联系。如需特定场景的截图或其他素材，欢迎随时联系。</p>
+    </div>
   </div>
 </section>
 
-<!-- ============ 連絡先 ============ -->
 <section id="contact">
   <div class="wrap">
-    <h2 class="l-ja">連絡先</h2>
-    <h2 class="l-en">Contact</h2>
-
-    <table class="facts l-ja">
-      <tr><th>開発</th><td>Nulpoyo（個人開発）</td></tr>
-      <tr><th>メール</th><td><a href="mailto:xz585a@gmail.com">xz585a@gmail.com</a></td></tr>
-      <tr><th>Steam</th><td><a href="https://store.steampowered.com/app/5016990/">store.steampowered.com/app/5016990/</a></td></tr>
-    </table>
-    <table class="facts l-en">
-      <tr><th>Developer</th><td>Nulpoyo (solo)</td></tr>
-      <tr><th>Email</th><td><a href="mailto:xz585a@gmail.com">xz585a@gmail.com</a></td></tr>
-      <tr><th>Steam</th><td><a href="https://store.steampowered.com/app/5016990/">store.steampowered.com/app/5016990/</a></td></tr>
-    </table>
-
-    <div class="note l-ja">レビュー用のキー、追加のスクリーンショット、特定の場面の撮影などは、上記メールへお気軽にご連絡ください。</div>
-    <div class="note l-en">Review keys, extra screenshots and custom captures are available on request — just email me.</div>
+    <h2 class="l-ja">連絡先</h2><h2 class="l-en">Contact</h2><h2 class="l-zh">联系方式</h2>
+<table class="facts l-ja">
+  <tr><th>開発</th><td>Nulpoyo（個人開発）</td></tr>
+  <tr><th>メール</th><td><a href="mailto:xz585a@gmail.com">xz585a@gmail.com</a></td></tr>
+  <tr><th>Steam</th><td><a href="https://store.steampowered.com/app/5016990/">store.steampowered.com/app/5016990/</a></td></tr>
+</table>
+<table class="facts l-en">
+  <tr><th>Developer</th><td>Nulpoyo (solo)</td></tr>
+  <tr><th>Email</th><td><a href="mailto:xz585a@gmail.com">xz585a@gmail.com</a></td></tr>
+  <tr><th>Steam</th><td><a href="https://store.steampowered.com/app/5016990/">store.steampowered.com/app/5016990/</a></td></tr>
+</table>
+<table class="facts l-zh">
+  <tr><th>开发</th><td>Nulpoyo（个人开发）</td></tr>
+  <tr><th>邮箱</th><td><a href="mailto:xz585a@gmail.com">xz585a@gmail.com</a></td></tr>
+  <tr><th>Steam</th><td><a href="https://store.steampowered.com/app/5016990/">store.steampowered.com/app/5016990/</a></td></tr>
+</table>
+    <div class="note l-ja">追加のスクリーンショットや、特定の場面の撮影などは、上記メールへお気軽にご連絡ください。</div><div class="note l-en">Extra screenshots and custom captures are available on request — just email me.</div><div class="note l-zh">如需更多截图或特定场景的拍摄，欢迎通过上方邮箱联系。</div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">Desktop Forge — Press Kit &nbsp;/&nbsp; © Nulpoyo</div>
 </footer>
-
 <script>
 (function () {
+  var LANGS = ['ja', 'en', 'zh'];
   var body = document.body;
-  var buttons = { ja: document.getElementById('btn-ja'), en: document.getElementById('btn-en') };
 
   function apply(lang) {
-    body.classList.remove('lang-ja', 'lang-en');
-    body.classList.add('lang-' + lang);
-    document.documentElement.lang = lang;
-    buttons.ja.setAttribute('aria-pressed', String(lang === 'ja'));
-    buttons.en.setAttribute('aria-pressed', String(lang === 'en'));
+    LANGS.forEach(function (l) {
+      body.classList.toggle('lang-' + l, l === lang);
+      document.getElementById('btn-' + l).setAttribute('aria-pressed', String(l === lang));
+    });
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
     try { localStorage.setItem('df-presskit-lang', lang); } catch (e) {}
     playVisibleLoops();
   }
 
   // display:none だったループ動画は、表示に切り替わっても自動では再生が始まらない
   // ブラウザがあるため、明示的に鳴らす（muted なので自動再生は許可される）。
+  // 隠れたトレーラーは止める（言語を替えても裏で音が鳴り続けないように）。
   function playVisibleLoops() {
     var loops = document.querySelectorAll('#gifs video');
     for (var i = 0; i < loops.length; i++) {
@@ -516,16 +517,26 @@
       var p = v.play();
       if (p && p.catch) p.catch(function () {});
     }
+    var trailers = document.querySelectorAll('#trailer video');
+    for (var j = 0; j < trailers.length; j++) {
+      if (trailers[j].offsetParent === null) trailers[j].pause();
+    }
   }
 
-  // 優先順位: 前回の選択 > ブラウザの言語設定 > 英語
+  // 優先順位: URL の ?lang= > 前回の選択 > ブラウザの言語設定 > 英語
+  function pick(value) {
+    value = (value || '').toLowerCase();
+    for (var i = 0; i < LANGS.length; i++) if (value.indexOf(LANGS[i]) === 0) return LANGS[i];
+    return null;
+  }
+  var query = (location.search.match(/[?&]lang=([^&]+)/) || [])[1];
   var saved = null;
   try { saved = localStorage.getItem('df-presskit-lang'); } catch (e) {}
-  var initial = saved || ((navigator.language || 'en').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
-  apply(initial);
+  apply(pick(query) || pick(saved) || pick(navigator.language) || 'en');
 
-  buttons.ja.addEventListener('click', function () { apply('ja'); });
-  buttons.en.addEventListener('click', function () { apply('en'); });
+  LANGS.forEach(function (l) {
+    document.getElementById('btn-' + l).addEventListener('click', function () { apply(l); });
+  });
 })();
 </script>
 

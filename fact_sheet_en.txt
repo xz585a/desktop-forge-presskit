@@ -5,63 +5,66 @@ https://store.steampowered.com/app/5016990/
 FACT SHEET
 ================================================================
 
-Title:        Desktop Forge
-Genre:        Idle crafting & management sim / desktop companion
-Platform:     PC (Windows / Steam)
-Languages:    English, Japanese, Simplified Chinese (text; no voice acting)
-Release:      H1 2027
-Price:        TBA
-Demo:         Planned for September 2026
-Developer:    Nulpoyo (solo)
-Steam:        https://store.steampowered.com/app/5016990/
-Press kit:    https://xz585a.github.io/desktop-forge-presskit/
-Trailer:      https://youtu.be/clRU4E9Q09Y (mp4 available from the press kit page)
+Title:      Desktop Forge
+Genre:      Idle crafting & management sim / desktop companion
+Platform:   PC (Windows / Steam)
+Languages:  English, Japanese, Simplified Chinese (text; no voice acting)
+Release:    December 7, 2026
+Price:      Free to play (optional DLC)
+Developer:  Nulpoyo (solo)
+Steam:      https://store.steampowered.com/app/5016990/
+Press kit:  https://xz585a.github.io/desktop-forge-presskit/
+Trailer:    Watch or download it on the press kit page
 
 ================================================================
 ABOUT
 ================================================================
 
-Desktop Forge is an idle simulation that runs in a small window at the edge of your desktop
-while you work. You watch autonomous artisans forge swords, hand those swords to the
-adventurers who visit, and send them out into the world.
+Desktop Forge is an idle crafting and management sim that runs in a small window at the edge
+of your desktop while you work. You watch autonomous artisans forge swords, then hand those
+swords to adventurers and send them into the depths of the dungeons. It launches on Steam on
+December 7, 2026, free to play.
 
 Every artisan has more than a set of stats: over 200 traits, plus their own specialties,
 likes and dislikes. You never direct them move by move — you decide which jobs each of them
-is allowed to take, and they choose when to gather, process, forge or rest. Who you put on
-which stage shapes the flow of the workshop and the swords that come out of it. Everyday
-interactions make moods rise and fall, and those moods show in the work and in the blades.
+may take, and they choose when to gather, process, forge or rest. Who you put on which stage
+shapes the flow of the workshop and the swords that come out of it. Traits grow the more
+they work, and a seasoned artisan can pass a trait on to an apprentice.
 
-The materials used, the artisans involved, their moods and the quality of their work shape
-how each sword splits between edge, durability and enchantment, and how well it is made. A
-newly forged blade hides its true nature; appraisal uncovers it step by step.
+The materials used, the artisans involved, their mood and their skill shape how each sword
+splits between edge, durability and enchantment, and how fine it turns out. A newly forged
+blade hides its true nature; appraisal uncovers it step by step.
 
-Beyond your walls lie eight towns, the monster dens beside them, and three nations at war.
-Markets, war and monsters move every day, whether or not you are watching: caravans carry
-materials down the roads, a restless den thins out the loads, and fighting can cut a road so
-no caravan comes at all. And the only thing that moves that world is, again, the sword you
-forged. Every den your adventurers clear thins out the monsters; blades delivered to a
-nation's commission become its equipment, push the front line, and can change which nation
-rules a town.
+Beyond your walls lie eight towns, each with a dungeon of its own. The monsters rise and
+settle every day, whether or not you are watching, and a den left to rage for too long lets
+something strong crawl out to attack the town beside it. The only thing that reaches into
+that world is the sword you forged.
 
-Appraised swords go to the adventurers who visit your workshop. They are not your employees
-— you cannot train them, command them, or bring them home. The only thing you control is the
-sword in their hands. Every destination asks for a different shape of sword: a blade that
-answers what the road demands carries its bearer through to the end and comes back as a log
-full of coin and renown. An adventurer sent out with a blade that isn't good enough never
-returns at all. What happened is written into your workshop's chronicle, and it stays there.
+Your swords go to the adventurers who visit the workshop. They are not your employees — you
+cannot command them or call them back. The only thing you have any say in is the blade in
+their hands. A sword that answers what the dungeon demands carries its bearer through to the
+end, and they come back with coin, renown, and monster materials for your next sword. Send
+someone out with a blade that isn't good enough, and they never return.
+
+Three villages produce the finest materials. The more of their requests you answer, the
+deeper your bond grows, and their caravans start bringing rare materials no town will sell
+you. At exhibitions, your blades stand beside those of master smiths before nine judges,
+competing for rank and special prizes.
 
 ================================================================
 KEY FEATURES
 ================================================================
 
-- A desktop companion — a compact workshop that keeps moving in the corner of your screen
-- Autonomous artisans — set the work policy and watch an idle workshop run itself
-- Over 200 traits — specialties, likes, dislikes and the mood of the day shape the work
-- A different sword every time — materials, artisans, emotions and luck show in its stats and quality
-- A life on every blade — a weak sword breaks, its bearer never returns, and only the record remains
-- A world that keeps moving — eight towns, monster dens and three warring nations move on without you
-- Swords that change the world — clearing dens calms them; delivered blades push front lines and change who rules
-- Long-term goals — codex records, a workshop expansion tree, a chronicle, and Steam leaderboards
+- A desktop companion — A compact workshop that keeps moving in the corner of your screen
+- Autonomous artisans — Set the work policy and watch an idle workshop run itself
+- Over 200 traits — Specialties, likes, dislikes, and the mood of the day shape the work
+- Raise them, pass it on — Traits grow with work and can be inherited by apprentices across generations
+- A different sword every time — Materials, artisans, mood, and skill show in its stats and quality
+- A life on every blade — A weak sword breaks, its bearer never returns, and only the record remains
+- A world that keeps moving — Eight towns and eight dungeons move on without you
+- Villages and exhibitions — Earn rare materials through village bonds and pit your blades against master smiths
+- Long-term goals — Codex records, a workshop expansion tree, a chronicle, and Steam leaderboards
+- Free to play — DLC adds room (artisans, warehouse space, and more), never sword power. Everything you can do is the same without it
 
 ================================================================
 DEVELOPER
@@ -69,21 +72,20 @@ DEVELOPER
 
 Nulpoyo. A solo developer based in Japan, making games alongside a full-time office job.
 
-I love idle games. Just having one running in the bottom-right corner of my screen makes
-me want to keep working. I wanted to build that feeling itself.
+I love idle games. Just having one running in the bottom-right corner of my screen makes me
+want to keep working. I wanted to build that feeling itself.
 
-I made death matter because it makes the sword you hand over matter. If the blade you
-forged decides whether an adventurer comes home, you put more into forging it. And
-picturing someone setting out with a zero-durability sword and going "oh — it broke"
-halfway through the dungeon simply sounded fun to me.
+I made death matter because it makes the sword you hand over matter. If the blade you forged
+decides whether an adventurer comes home, you put more into forging it. And picturing
+someone setting out with a zero-durability sword and going "oh — it broke" halfway through
+the dungeon simply sounded fun to me.
 
-I like games with a lot to chew on — which means mine tend to end up harder than I
-intended. Most of the work on Desktop Forge has gone into balancing: keeping it something
-you can leave running at the edge of your screen, while still leaving numbers worth
-pushing on.
+I like games with a lot to chew on — which means mine tend to end up harder than I intended.
+Most of the work on Desktop Forge has gone into balancing: keeping it something you can
+leave running at the edge of your screen, while still leaving numbers worth pushing on.
 
-Find your own combination of smiths and forge the strongest blade you can. Then hand it
-to an adventurer and see how deep they get.
+Find your own combination of smiths and forge the strongest blade you can. Then hand it to
+an adventurer and see how deep they get.
 
 ================================================================
 USAGE PERMISSION
@@ -97,5 +99,5 @@ captured or a different asset, just ask.
 CONTACT
 ================================================================
 
-Nulpoyo (solo developer)
+Developer: Nulpoyo (solo)
 Email: xz585a@gmail.com

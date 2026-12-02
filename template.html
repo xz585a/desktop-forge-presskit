@@ -1,0 +1,192 @@
+<!doctype html>
+<!-- build.py が content.py から index.html を作るときの外枠。本文は build.py が埋める。 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop Forge — Press Kit</title>
+<meta name="description" content="Press kit for Desktop Forge, a free-to-play idle forge sim that lives in the corner of your desktop. Out on Steam December 7, 2026.">
+<link rel="icon" href="assets/images/desktop_forge_icon.png">
+<style>
+  :root {
+    --bg: #14100d;
+    --bg-alt: #1c1713;
+    --line: #3a2f26;
+    --fg: #ece2d6;
+    --fg-dim: #a99781;
+    --accent: #e08a3c;
+    --accent-dim: #8a5423;
+    --radius: 6px;
+    --max: 900px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  /* 中国語は日本語のフォントで出すと字形が日本式になるので、簡体字のフォントを先に置く。 */
+  body.lang-zh { font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+  a { color: var(--accent); }
+  a:hover { color: #f5a862; }
+
+  /* ---- 言語切り替え ----
+     JS が動かない場合は全言語が表示される（body に class が付かないため）。 */
+  body.lang-ja .l-en, body.lang-ja .l-zh,
+  body.lang-en .l-ja, body.lang-en .l-zh,
+  body.lang-zh .l-ja, body.lang-zh .l-en { display: none; }
+
+  /* ---- header ---- */
+  header {
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #1e1813 0%, var(--bg) 100%);
+    padding: 44px 0 36px;
+    text-align: center;
+  }
+  header img.logo { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+  h1 { font-size: 2.1rem; margin: 14px 0 6px; letter-spacing: .04em; }
+  /* ロゴ画像がタイトルを担うので、h1 は読み上げと検索向けに残して視覚的にだけ隠す */
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .tagline { color: var(--fg-dim); margin: 0 auto; max-width: 620px; }
+
+  .switch { margin-top: 24px; }
+  .switch button {
+    font: inherit; font-size: .88rem; cursor: pointer;
+    padding: 6px 18px; margin: 0 3px;
+    background: transparent; color: var(--fg-dim);
+    border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .switch button:hover { border-color: var(--accent-dim); color: var(--fg); }
+  .switch button[aria-pressed="true"] {
+    background: var(--accent); border-color: var(--accent); color: #1a120a; font-weight: bold;
+  }
+  .anchors { margin-top: 14px; font-size: .88rem; }
+  .anchors a { margin: 0 9px; text-decoration: none; }
+  .anchors a:hover { text-decoration: underline; }
+
+  /* ---- sections ---- */
+  section { padding: 46px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 1.35rem; margin: 0 0 10px; color: var(--accent); letter-spacing: .03em; }
+  h3 { font-size: 1.02rem; margin: 30px 0 8px; color: var(--fg); }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 1.25em; }
+  li { margin-bottom: 5px; }
+  .lead { color: var(--fg-dim); font-size: .93rem; }
+
+  /* ---- fact sheet ---- */
+  table.facts { width: 100%; border-collapse: collapse; font-size: .94rem; }
+  table.facts th, table.facts td {
+    text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top;
+  }
+  table.facts th { color: var(--fg-dim); font-weight: normal; width: 30%; white-space: nowrap; }
+
+  /* ---- buttons ---- */
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: var(--radius);
+    background: var(--accent); color: #1a120a; text-decoration: none; font-weight: bold;
+  }
+  .btn:hover { background: #f0a054; color: #1a120a; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent-dim); }
+  .btn.ghost:hover { background: rgba(224,138,60,.1); color: var(--accent); }
+
+  /* ---- トレーラー ----
+     display は必ずクラス側に置く。インライン style だと言語切り替えの
+     display:none に勝ってしまい、3言語が同時に出る。 */
+  .trailer-player {
+    width: 100%; display: block; background: #000; aspect-ratio: 16 / 9;
+    border: 1px solid var(--line); border-radius: var(--radius);
+  }
+
+  /* ---- media grid ---- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
+  figure { margin: 0; }
+  figure a { display: block; }
+  figure img, figure video {
+    width: 100%; display: block; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--bg-alt);
+  }
+  figcaption { font-size: .82rem; color: var(--fg-dim); margin-top: 6px; }
+  /* 横長の素材（世界図のループ）。1列に収めると細い帯になり、町や巣が読めない。
+     行いっぱいに広げる。 */
+  figure.wide { grid-column: 1 / -1; }
+  /* ループは Steam の説明文と同じ横 1170 前後の動画で、3列だと字が読めない。2列にし、
+     縦横比の違う動画（2人並べた 1170×760 と 1182×660）を同じ高さに揃える。 */
+  #gifs { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+  #gifs figure:not(.wide) video { aspect-ratio: 1170 / 760; object-fit: contain; }
+  figure.wide video { max-height: 420px; object-fit: contain; }
+
+  /* ---- misc ---- */
+  .note {
+    background: var(--bg-alt); border-left: 3px solid var(--accent-dim);
+    padding: 14px 18px; border-radius: 0 var(--radius) var(--radius) 0; margin: 18px 0;
+    color: var(--fg-dim); font-size: .93rem;
+  }
+  footer { padding: 34px 0 60px; color: var(--fg-dim); font-size: .88rem; text-align: center; }
+
+  @media (max-width: 560px) {
+    h1 { font-size: 1.6rem; }
+    table.facts th { width: 40%; white-space: normal; }
+  }
+</style>
+</head>
+<body>
+{{BODY}}
+<script>
+(function () {
+  var LANGS = ['ja', 'en', 'zh'];
+  var body = document.body;
+
+  function apply(lang) {
+    LANGS.forEach(function (l) {
+      body.classList.toggle('lang-' + l, l === lang);
+      document.getElementById('btn-' + l).setAttribute('aria-pressed', String(l === lang));
+    });
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    try { localStorage.setItem('df-presskit-lang', lang); } catch (e) {}
+    playVisibleLoops();
+  }
+
+  // display:none だったループ動画は、表示に切り替わっても自動では再生が始まらない
+  // ブラウザがあるため、明示的に鳴らす（muted なので自動再生は許可される）。
+  // 隠れたトレーラーは止める（言語を替えても裏で音が鳴り続けないように）。
+  function playVisibleLoops() {
+    var loops = document.querySelectorAll('#gifs video');
+    for (var i = 0; i < loops.length; i++) {
+      var v = loops[i];
+      if (v.offsetParent === null) continue;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    var trailers = document.querySelectorAll('#trailer video');
+    for (var j = 0; j < trailers.length; j++) {
+      if (trailers[j].offsetParent === null) trailers[j].pause();
+    }
+  }
+
+  // 優先順位: URL の ?lang= > 前回の選択 > ブラウザの言語設定 > 英語
+  function pick(value) {
+    value = (value || '').toLowerCase();
+    for (var i = 0; i < LANGS.length; i++) if (value.indexOf(LANGS[i]) === 0) return LANGS[i];
+    return null;
+  }
+  var query = (location.search.match(/[?&]lang=([^&]+)/) || [])[1];
+  var saved = null;
+  try { saved = localStorage.getItem('df-presskit-lang'); } catch (e) {}
+  apply(pick(query) || pick(saved) || pick(navigator.language) || 'en');
+
+  LANGS.forEach(function (l) {
+    document.getElementById('btn-' + l).addEventListener('click', function () { apply(l); });
+  });
+})();
+</script>
+
+</body>
+</html>
