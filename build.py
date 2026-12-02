@@ -284,7 +284,7 @@ def write_page():
     body = []
     for part in [header(), trailer(), about(), media(), downloads(), contact()]:
         body.append("\n".join(part))
-    body.append('<footer>\n  <div class="wrap">Desktop Forge — Press Kit &nbsp;/&nbsp; © Nulpoyo</div>\n</footer>')
+    body.append('<footer>\n  <div class="wrap">Desktop Forge — Press Kit &nbsp;/&nbsp; © Kotatsu Games</div>\n</footer>')
     with open("template.html", encoding="utf-8") as f:
         template = f.read()
     with open("index.html", "w", encoding="utf-8", newline="\n") as f:

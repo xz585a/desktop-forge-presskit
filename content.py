@@ -22,7 +22,7 @@ FACTS = {
         ("対応言語", "日本語、英語、簡体字中国語（テキスト・音声なし）"),
         ("発売日", "2026年12月7日"),
         ("価格", "基本プレイ無料（DLC あり）"),
-        ("開発", "Nulpoyo（個人開発）"),
+        ("開発", "Kotatsu Games（個人開発）"),
     ],
     "en": [
         ("Title", "Desktop Forge"),
@@ -31,7 +31,7 @@ FACTS = {
         ("Languages", "English, Japanese, Simplified Chinese (text; no voice acting)"),
         ("Release", "December 7, 2026"),
         ("Price", "Free to play (optional DLC)"),
-        ("Developer", "Nulpoyo (solo)"),
+        ("Developer", "Kotatsu Games (solo)"),
     ],
     "zh": [
         ("标题", "Desktop Forge"),
@@ -40,7 +40,7 @@ FACTS = {
         ("支持语言", "简体中文、英语、日语（文本，无语音）"),
         ("发售日期", "2026年12月7日"),
         ("价格", "基本免费游玩（另有 DLC）"),
-        ("开发", "Nulpoyo（个人开发）"),
+        ("开发", "Kotatsu Games（个人开发）"),
     ],
 }
 
@@ -141,9 +141,9 @@ USAGE = {
 }
 
 CONTACT = {
-    "ja": [("開発", "Nulpoyo（個人開発）"), ("メール", EMAIL)],
-    "en": [("Developer", "Nulpoyo (solo)"), ("Email", EMAIL)],
-    "zh": [("开发", "Nulpoyo（个人开发）"), ("邮箱", EMAIL)],
+    "ja": [("開発", "Kotatsu Games（個人開発）"), ("メール", EMAIL)],
+    "en": [("Developer", "Kotatsu Games (solo)"), ("Email", EMAIL)],
+    "zh": [("开发", "Kotatsu Games（个人开发）"), ("邮箱", EMAIL)],
 }
 
 # スクリーンショット：(手元の名前, プレスキットの名前, 日, 英, 中)。並びはストアの表示順。

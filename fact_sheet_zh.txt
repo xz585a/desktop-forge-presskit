@@ -11,7 +11,7 @@ https://store.steampowered.com/app/5016990/
 支持语言:  简体中文、英语、日语（文本，无语音）
 发售日期:  2026年12月7日
 价格:      基本免费游玩（另有 DLC）
-开发:      Nulpoyo（个人开发）
+开发:      Kotatsu Games（个人开发）
 Steam:     https://store.steampowered.com/app/5016990/
 资料包:    https://xz585a.github.io/desktop-forge-presskit/
 预告片:    可在资料包页面观看或下载
@@ -71,5 +71,5 @@ Nulpoyo。在日本工作的上班族，在本职工作之余独自开发游戏�
 联系方式
 ================================================================
 
-开发: Nulpoyo（个人开发）
+开发: Kotatsu Games（个人开发）
 邮箱: xz585a@gmail.com

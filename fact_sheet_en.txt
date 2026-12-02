@@ -11,7 +11,7 @@ Platform:   PC (Windows / Steam)
 Languages:  English, Japanese, Simplified Chinese (text; no voice acting)
 Release:    December 7, 2026
 Price:      Free to play (optional DLC)
-Developer:  Nulpoyo (solo)
+Developer:  Kotatsu Games (solo)
 Steam:      https://store.steampowered.com/app/5016990/
 Press kit:  https://xz585a.github.io/desktop-forge-presskit/
 Trailer:    Watch or download it on the press kit page
@@ -99,5 +99,5 @@ captured or a different asset, just ask.
 CONTACT
 ================================================================
 
-Developer: Nulpoyo (solo)
+Developer: Kotatsu Games (solo)
 Email: xz585a@gmail.com

@@ -11,7 +11,7 @@ https://store.steampowered.com/app/5016990/
 対応言語:          日本語、英語、簡体字中国語（テキスト・音声なし）
 発売日:            2026年12月7日
 価格:              基本プレイ無料（DLC あり）
-開発:              Nulpoyo（個人開発）
+開発:              Kotatsu Games（個人開発）
 Steam:             https://store.steampowered.com/app/5016990/
 プレスキット:      https://xz585a.github.io/desktop-forge-presskit/
 トレーラー:        プレスキットのページで再生・ダウンロードできます
@@ -71,5 +71,5 @@ Nulpoyo（ぬるぽよ）。日本の会社員。本業のかたわら、個人�
 連絡先
 ================================================================
 
-開発: Nulpoyo（個人開発）
+開発: Kotatsu Games（個人開発）
 メール: xz585a@gmail.com
